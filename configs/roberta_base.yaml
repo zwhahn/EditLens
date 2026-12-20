@@ -1,0 +1,35 @@
+model:
+  name: FacebookAI/roberta-base
+
+data:
+  path: pangram/editlens_iclr
+  score_col: cosine_score
+  n_buckets: 4
+  lo_threshold: 0.03
+  hi_threshold: 0.15
+  max_length: 512
+  min_words: 75
+  seed: 42
+  max_train_samples: 500
+  max_val_samples: 100
+
+training:
+  output_dir: checkpoints/roberta_base
+  learning_rate: 3e-5
+  per_device_train_batch_size: 24
+  per_device_eval_batch_size: 24
+  num_train_epochs: 1
+  weight_decay: 0.0
+  lr_scheduler_type: constant
+  warmup_ratio: 0.0
+  eval_strategy: steps
+  eval_steps: 10
+  save_strategy: steps
+  save_steps: 10
+  logging_steps: 5
+  save_total_limit: 2
+  bf16: false
+
+wandb:
+  project: ""
+  name: ""
