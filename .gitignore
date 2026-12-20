@@ -1,3 +1,21 @@
+# --- Python environment ---
 .venv/
-checkpoints/
 __pycache__/
+*.pyc
+
+# --- Training outputs (generated every run) ---
+checkpoints/
+outputs/
+wandb/
+
+# --- Inference / evaluation results ---
+results/
+*.jsonl
+
+# --- Secrets (never commit) ---
+.env
+
+# --- OS / editor junk ---
+.DS_Store
+.vscode/
+.idea/

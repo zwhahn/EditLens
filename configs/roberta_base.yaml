@@ -31,5 +31,5 @@ training:
   bf16: false
 
 wandb:
-  project: ""
-  name: ""
+  project: "editlens"
+  name: "roberta-base-500"

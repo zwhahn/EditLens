@@ -172,7 +172,8 @@ def build_model(cfg, tokenizer):
 def train(cfg):
     start = time.time()
     local_rank = int(os.environ.get("LOCAL_RANK", "0"))
-    torch.cuda.set_device(local_rank)
+    if torch.cuda.is_available():
+        torch.cuda.set_device(local_rank)
 
     # W&B init on rank 0 only
     if local_rank <= 0:
@@ -208,7 +209,7 @@ def train(cfg):
         save_steps=cfg.training.get("save_steps", 500),
         logging_steps=cfg.training.get("logging_steps", 50),
         lr_scheduler_type=cfg.training.get("lr_scheduler_type", "linear"),
-        warmup_ratio=cfg.training.get("warmup_ratio", 0.0),
+        warmup_steps=cfg.training.get("warmup_ratio", 0.0),
         save_total_limit=cfg.training.get("save_total_limit", 2),
         load_best_model_at_end=cfg.training.get("load_best_model_at_end", False),
         metric_for_best_model=cfg.training.get("metric_for_best_model", "accuracy"),
